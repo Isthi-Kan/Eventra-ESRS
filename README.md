@@ -1,140 +1,161 @@
-# Eventra ESRS Backend
+# 🎪 Eventra ESRS — PHP Backend
 
-A comprehensive PHP backend for the Eventra Event and Venue Management System.
+> A comprehensive PHP backend for the **Eventra Event and Venue Management System**, featuring JWT authentication, role-based access, and a full booking & event planning workflow.
 
-## Features
+---
 
-- **User Authentication & Authorization**
-  - JWT-based authentication
-  - Role-based access control
-  - Password reset functionality
-  - Email verification (framework ready)
+## ✨ Features
 
-- **Venue Management**
-  - CRUD operations for venues
-  - Venue availability checking
-  - Search and filter venues
-  - Image management
+### 🔐 User Authentication & Authorization
+- JWT-based authentication
+- Role-based access control
+- Password reset functionality
+- Email verification (framework ready)
 
-- **Booking System**
-  - Create venue bookings
-  - Booking approval workflow
-  - Status tracking (pending, approved, rejected)
-  - Facility requests
+### 🏛️ Venue Management
+- Full CRUD operations for venues
+- Venue availability checking
+- Search and filter functionality
+- Image management
 
-- **Event Planning**
-  - Event plan creation
-  - Multi-stage approval process
-  - Document management
-  - Approval tracking
+### 📅 Booking System
+- Create venue bookings
+- Booking approval workflow
+- Status tracking — `pending` · `approved` · `rejected`
+- Facility requests
 
-- **Service Provider Management**
-  - Service request handling
-  - Provider-specific dashboards
-  - Request approval workflow
+### 🗂️ Event Planning
+- Event plan creation
+- Multi-stage approval process
+- Document management
+- Approval tracking
 
-- **Admin Tools**
-  - User management
-  - System logs
-  - Analytics and reports
-  - Activity tracking
+### 🤝 Service Provider Management
+- Service request handling
+- Provider-specific dashboards
+- Request approval workflow
 
-## Database Schema
+### 🛠️ Admin Tools
+- User management
+- System logs
+- Analytics and reports
+- Activity tracking
 
-The system uses MySQL with the following main tables:
+---
 
-- `users` - User accounts and profiles
-- `venues` - Venue information
-- `bookings` - Venue booking requests
-- `event_plans` - Event planning proposals
-- `service_requests` - Service provider requests
-- `notifications` - User notifications
-- `activity_logs` - System activity tracking
+## 🗃️ Database Schema
 
-## API Endpoints
+MySQL database with the following core tables:
 
-### Authentication
-- `POST /api/auth/login` - User login
-- `POST /api/auth/register` - User registration
-- `POST /api/auth/password-reset` - Request password reset
-- `POST /api/auth/reset-password` - Complete password reset
+| Table | Description |
+|---|---|
+| `users` | User accounts and profiles |
+| `venues` | Venue information |
+| `bookings` | Venue booking requests |
+| `event_plans` | Event planning proposals |
+| `service_requests` | Service provider requests |
+| `notifications` | User notifications |
+| `activity_logs` | System activity tracking |
 
-### Venues
-- `GET /api/venues/read` - Get all venues
-- `POST /api/venues/create` - Create new venue
-- `PUT /api/venues/update.php` - Update venue
-- `DELETE /api/venues/delete.php` - Delete venue
+---
 
-### Bookings
-- `GET /api/bookings/read` - Get all bookings
-- `POST /api/bookings/create` - Create new booking
-- `PUT /api/bookings/update.php` - Update booking
-- `POST /api/bookings/approve.php` - Approve booking
-- `POST /api/bookings/reject.php` - Reject booking
+## 🔌 API Endpoints
 
-### Users
-- `GET /api/users/read` - Get all users
-- `GET /api/users/read_one.php` - Get single user
-- `PUT /api/users/update.php` - Update user
-- `DELETE /api/users/delete.php` - Delete user
+### 🔐 Authentication
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/auth/login` | User login |
+| `POST` | `/api/auth/register` | User registration |
+| `POST` | `/api/auth/password-reset` | Request password reset |
+| `POST` | `/api/auth/reset-password` | Complete password reset |
 
-## Installation
+### 🏛️ Venues
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/venues/read` | Get all venues |
+| `POST` | `/api/venues/create` | Create new venue |
+| `PUT` | `/api/venues/update.php` | Update venue |
+| `DELETE` | `/api/venues/delete.php` | Delete venue |
 
-1. **Database Setup**
-   ```sql
-   -- Import the database schema
-   mysql -u root -p < database_schema.sql
-   ```
+### 📅 Bookings
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/bookings/read` | Get all bookings |
+| `POST` | `/api/bookings/create` | Create new booking |
+| `PUT` | `/api/bookings/update.php` | Update booking |
+| `POST` | `/api/bookings/approve.php` | Approve booking |
+| `POST` | `/api/bookings/reject.php` | Reject booking |
 
-2. **Configuration**
-   - Update database credentials in `config/database.php`
-   - Configure CORS settings in `config/cors.php`
-   - Set JWT secret key in `utils/JWTUtil.php`
+### 👤 Users
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/users/read` | Get all users |
+| `GET` | `/api/users/read_one.php` | Get single user |
+| `PUT` | `/api/users/update.php` | Update user |
+| `DELETE` | `/api/users/delete.php` | Delete user |
 
-3. **Server Requirements**
-   - PHP 7.4 or higher
-   - MySQL 5.7 or higher
-   - Apache/Nginx web server
-   - PDO MySQL extension
+---
 
-4. **File Permissions**
-   ```bash
-   chmod 755 Backend/
-   chmod 644 Backend/config/*.php
-   chmod 644 Backend/models/*.php
-   chmod 644 Backend/utils/*.php
-   chmod 644 Backend/api/**/*.php
-   ```
+## 🚀 Installation
 
-## Usage
+### 1️⃣ Database Setup
+```sql
+mysql -u root -p < database_schema.sql
+```
 
-### Authentication Flow
+### 2️⃣ Configuration
+- Update DB credentials in `config/database.php`
+- Configure CORS settings in `config/cors.php`
+- Set JWT secret key in `utils/JWTUtil.php`
 
-1. **Login**
-   ```javascript
-   fetch('/api/auth/login', {
-     method: 'POST',
-     headers: { 'Content-Type': 'application/json' },
-     body: JSON.stringify({
-       email: 'user@example.com',
-       password: 'password123',
-       role: 'student'
-     })
-   })
-   ```
+### 3️⃣ Server Requirements
 
-2. **Using JWT Token**
-   ```javascript
-   fetch('/api/venues/read', {
-     headers: {
-       'Authorization': 'Bearer ' + token,
-       'Content-Type': 'application/json'
-     }
-   })
-   ```
+| Requirement | Version |
+|---|---|
+| PHP | 7.4 or higher |
+| MySQL | 5.7 or higher |
+| Web Server | Apache / Nginx |
+| PHP Extension | PDO MySQL |
 
-### Creating a Booking
+### 4️⃣ File Permissions
+```bash
+chmod 755 Backend/
+chmod 644 Backend/config/*.php
+chmod 644 Backend/models/*.php
+chmod 644 Backend/utils/*.php
+chmod 644 Backend/api/**/*.php
+```
 
+---
+
+## 💡 Usage
+
+### 🔑 Authentication Flow
+
+**Step 1 — Login**
+```javascript
+fetch('/api/auth/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    email: 'user@example.com',
+    password: 'password123',
+    role: 'student'
+  })
+})
+```
+
+**Step 2 — Use the JWT Token**
+```javascript
+fetch('/api/venues/read', {
+  headers: {
+    'Authorization': 'Bearer ' + token,
+    'Content-Type': 'application/json'
+  }
+})
+```
+
+### 📋 Creating a Booking
 ```javascript
 fetch('/api/bookings/create', {
   method: 'POST',
@@ -155,88 +176,75 @@ fetch('/api/bookings/create', {
 })
 ```
 
-## Security Features
+---
 
-- **Input Sanitization** - All user inputs are sanitized
-- **SQL Injection Prevention** - Prepared statements used throughout
-- **JWT Authentication** - Secure token-based authentication
-- **CORS Protection** - Cross-origin request handling
-- **Role-based Access** - Different permissions for different user roles
+## 🛡️ Security Features
 
-## Error Handling
+| Feature | Details |
+|---|---|
+| 🧹 Input Sanitization | All user inputs are sanitized before processing |
+| 💉 SQL Injection Prevention | Prepared statements used throughout |
+| 🔑 JWT Authentication | Secure token-based authentication |
+| 🌐 CORS Protection | Cross-origin request handling |
+| 👮 Role-based Access | Scoped permissions per user role |
 
-The API returns appropriate HTTP status codes:
+---
 
-- `200` - Success
-- `201` - Created
-- `400` - Bad Request
-- `401` - Unauthorized
-- `403` - Forbidden
-- `404` - Not Found
-- `409` - Conflict
-- `503` - Service Unavailable
+## ⚠️ Error Handling
 
-## Development
+| Code | Meaning |
+|---|---|
+| `200` | ✅ Success |
+| `201` | ✅ Created |
+| `400` | ❌ Bad Request |
+| `401` | 🔒 Unauthorized |
+| `403` | 🚫 Forbidden |
+| `404` | 🔍 Not Found |
+| `409` | ⚠️ Conflict |
+| `503` | 🔧 Service Unavailable |
 
-### Adding New Endpoints
+---
 
-1. Create the model class in `models/`
-2. Create the API endpoint in `api/`
-3. Update the README with endpoint documentation
 
-### Database Migrations
+---
 
-For schema changes:
-1. Update `database_schema.sql`
-2. Create migration scripts if needed
-3. Test with sample data
+## 🧪 Testing
 
-## Testing
+### 🗂️ Sample Data
+The schema includes default test data:
+- 👤 Admin: `superadmin@university.edu` / `password123`
+- 🏛️ Sample venues and users
+- 🎭 Authority accounts for different roles
 
-### Sample Data
-
-The database schema includes sample data:
-- Default admin user: `superadmin@university.edu` / `password123`
-- Sample venues and users
-- Authority accounts for different roles
-
-### API Testing
-
-Use tools like Postman or curl to test endpoints:
-
+### 🔧 API Testing with curl
 ```bash
-# Test login
 curl -X POST http://localhost/Eventra/Backend/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"email":"superadmin@university.edu","password":"password123","role":"super-admin"}'
 ```
 
-## Deployment
+> 💡 You can also use **Postman** or any REST client to test endpoints.
 
-1. **Production Setup**
-   - Use HTTPS
-   - Set proper file permissions
-   - Configure error logging
-   - Set up database backups
+---
 
-2. **Environment Variables**
-   - Database credentials
-   - JWT secret key
-   - CORS origins
+## 🌍 Deployment
 
-3. **Performance**
-   - Enable PHP OPcache
-   - Configure MySQL query cache
-   - Use CDN for static assets
+### ✅ Production Checklist
+- [ ] Enable HTTPS
+- [ ] Set proper file permissions
+- [ ] Configure error logging
+- [ ] Set up database backups
+- [ ] Enable PHP OPcache
+- [ ] Configure MySQL query cache
+- [ ] Use CDN for static assets
 
-## Support
+### 🔐 Environment Variables to Configure
+- Database credentials
+- JWT secret key
+- CORS allowed origins
 
-For issues and questions:
-- Check the error logs
-- Verify database connectivity
-- Test with sample data
-- Review API documentation
+---
 
-## License
+## 📝 License
 
-This project is part of the Eventra ESRS system. 
+This project is part of the **Eventra ESRS** system.
